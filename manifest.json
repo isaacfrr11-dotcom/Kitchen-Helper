@@ -1,0 +1,19 @@
+{
+  "name": "Kitchen Assistant",
+  "short_name": "Kitchen",
+  "description": "Controle de estoque, fichas técnicas e produção para restaurantes",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#0f1115",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

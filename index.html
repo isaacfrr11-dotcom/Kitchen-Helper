@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f1115" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kitchen" />
+  <title>Kitchen Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>🍳 Kitchen Assistant</h1>
+  <p>Estoque, fichas técnicas e baixa de pedidos</p>
+  <button id="install-btn" class="install-btn" onclick="installApp()">⬇ Instalar App</button>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('pratos', this)">Pratos</button>
+  <button class="tab-btn" onclick="switchTab('estoque', this)">Estoque</button>
+  <button class="tab-btn" onclick="switchTab('vendas', this)">Vendas</button>
+</div>
+
+<div class="container">
+
+  <div id="panel-pratos" class="panel active">
+    <div class="card">
+      <h3>Fichas técnicas — Batata da Chef</h3>
+      <p class="muted">Todos os itens do cardápio pré-cadastrados. Edite ou remova quando quiser.</p>
+      <div class="dish-actions" style="margin-top:10px;">
+        <button class="btn gold" onclick="openDishModal()">+ Adicionar prato</button>
+      </div>
+    </div>
+    <div id="dish-list"></div>
+  </div>
+
+  <div id="panel-estoque" class="panel">
+    <div class="card">
+      <h3>Estoque de ingredientes</h3>
+      <p class="muted">Cada tipo de massa é um ingrediente separado. Ajuste ou remova qualquer produto.</p>
+      <div class="dish-actions" style="margin-top:10px;">
+        <button class="btn gold" onclick="openIngredientModal()">+ Adicionar ingrediente</button>
+      </div>
+    </div>
+    <div id="stock-list"></div>
+  </div>
+
+  <div id="panel-vendas" class="panel">
+    <div class="card">
+      <h3>Baixa rápida de pedidos</h3>
+      <p class="muted">Toque em “+1 Venda” para descontar os ingredientes automaticamente.</p>
+    </div>
+    <div id="sales-list"></div>
+    <div class="card" style="margin-top:12px;">
+      <h3>Histórico de vendas</h3>
+      <div id="sales-history" class="muted">Nenhuma venda registrada ainda.</div>
+      <button class="btn red small" style="margin-top:10px;" onclick="clearSalesHistory()">Limpar histórico</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="bottom-bar">
+  <button class="btn gold" onclick="openDishModal()">+ Prato</button>
+  <button class="btn" onclick="openIngredientModal()">+ Ingrediente</button>
+</div>
+
+<div id="modal-dish" class="modal">
+  <div class="modal-card">
+    <h2 id="dish-modal-title">Novo prato</h2>
+    <label>Nome do prato</label>
+    <input id="dish-name" placeholder="Ex: Massa ao Molho Branco" />
+    <div id="dish-ingredients-inputs"></div>
+    <button class="btn small" style="margin-top:10px;" onclick="addIngredientRow()">+ Ingrediente no prato</button>
+    <div style="display:flex; gap:8px; margin-top:16px;">
+      <button class="btn gold" style="flex:1;" onclick="saveDish()">Salvar</button>
+      <button class="btn" style="flex:1;" onclick="closeModal('modal-dish')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-ing" class="modal">
+  <div class="modal-card">
+    <h2>Novo ingrediente</h2>
+    <label>Nome</label>
+    <input id="ing-name" placeholder="Ex: Mussarela, Molho de Tomate" />
+    <label>Unidade</label>
+    <select id="ing-unit">
+      <option value="g">g (gramas)</option>
+      <option value="ml">ml (mililitros)</option>
+    </select>
+    <label>Estoque atual</label>
+    <input id="ing-stock" type="number" min="0" step="1" placeholder="Ex: 2000" />
+    <div style="display:flex; gap:8px; margin-top:16px;">
+      <button class="btn gold" style="flex:1;" onclick="saveIngredient()">Salvar</button>
+      <button class="btn" style="flex:1;" onclick="closeModal('modal-ing')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-restock" class="modal">
+  <div class="modal-card">
+    <h2 id="restock-title">Ajustar estoque</h2>
+    <label>Quantidade (positiva para adicionar, negativa para diminuir)</label>
+    <input id="restock-qty" type="number" step="1" placeholder="Ex: 1000 ou -200" />
+    <div style="display:flex; gap:8px; margin-top:16px;">
+      <button class="btn green" style="flex:1;" onclick="confirmRestock()">Aplicar</button>
+      <button class="btn" style="flex:1;" onclick="closeModal('modal-restock')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
